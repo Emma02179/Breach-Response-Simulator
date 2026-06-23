@@ -2,11 +2,9 @@
 
 A branching decision simulation where you play incident lead during a live data breach at a fictional Nigerian fintech. Every choice costs time against a ticking 72-hour NDPR notification clock, and shifts four hidden metrics — Containment, Data Exposure Risk, Regulatory Risk, and Public Trust — toward one of several possible outcomes.
 
-[Live demo](#) · *(replace with your GitHub Pages link once deployed)*
+[Live demo](#) · (https://emma02179.github.io/Breach-Response-Simulator/)
 
 ## Why this exists
-
-Most compliance portfolio pieces are checklists — useful, but they test knowledge, not judgment. Real incident response is a sequence of imperfect decisions made under time pressure with incomplete information. This simulator tries to put the player in that position: the "right" answer usually involves trade-offs, not a clean checkbox.
 
 The scenario is built around NDPR Article 2.10's 72-hour breach notification requirement, because it's a real, specific, time-bound legal obligation that creates genuine tension — wait for more facts and you risk missing the deadline; act fast and you risk acting on incomplete information.
 
