@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Breach Response Simulator</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders:wght@600;700;800&family=IBM+Plex+Mono:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="room">
+
+  <!-- BRIEFING -->
+  <section id="briefing" class="screen screen--active">
+    <div class="siren-tag">INCIDENT // CLASSIFICATION: CONFIDENTIAL</div>
+    <h1 class="briefing__title">A BREACH HAS<br>BEEN DETECTED.</h1>
+    <p class="briefing__body">
+      It's 02:14 WAT. You're the on-call incident lead at <strong>NIMC</strong>, a Nigerian Organiztion.
+      Monitoring has flagged anomalous login activity against the customer database — BVNs, account numbers,
+      and transaction histories for an estimated <strong>40,000+ users</strong> may be exposed.
+    </p>
+    <p class="briefing__body">
+      Under NDPR Art. 2.10, you have <strong>72 hours</strong> from becoming aware of this to notify NITDA if
+      there's risk to data subjects. The clock starts now. Every decision you make costs time — and changes
+      the outcome.
+    </p>
+    <button class="btn btn--primary btn--lg" id="startBtn">Begin Response →</button>
+    <p class="briefing__fine">This is a fictional training scenario. No real organisation, breach, or data is involved.</p>
+  </section>
+
+  <!-- WAR ROOM -->
+  <section id="warroom" class="screen">
+    <div class="topbar">
+      <div class="clock" id="clock">
+        <span class="clock__label">NITDA NOTIFICATION WINDOW</span>
+        <span class="clock__value" id="clockValue">72:00:00</span>
+      </div>
+      <div class="decision-count" id="decisionCount">Decision 1 of 7</div>
+    </div>
+
+    <div class="war-grid">
+      <div class="decision-card" id="decisionCard">
+        <p class="decision-card__sitrep" id="sitrepLabel">SITREP</p>
+        <h2 class="decision-card__prompt" id="decisionPrompt"></h2>
+        <div class="decision-card__options" id="decisionOptions"></div>
+        <div class="consequence" id="consequence" hidden>
+          <p id="consequenceText"></p>
+          <button class="btn btn--primary" id="continueBtn">Continue →</button>
+        </div>
+      </div>
+
+      <aside class="sidebar">
+        <div class="metrics" id="metrics"></div>
+        <div class="log-panel">
+          <p class="log-panel__title">INCIDENT LOG</p>
+          <div class="log-panel__list" id="logList"></div>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- DEBRIEF -->
+  <section id="debrief" class="screen">
+    <div class="verdict" id="verdict">
+      <p class="verdict__eyebrow">FINAL DEBRIEF</p>
+      <h2 class="verdict__title" id="verdictTitle">—</h2>
+      <p class="verdict__sub" id="verdictSub">—</p>
+    </div>
+
+    <div class="metrics metrics--final" id="finalMetrics"></div>
+
+    <div class="review">
+      <h3 class="review__title">Decision Review</h3>
+      <div id="reviewList" class="review__list"></div>
+    </div>
+
+    <button class="btn btn--primary btn--lg" id="replayBtn">↺ Run It Again</button>
+  </section>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
